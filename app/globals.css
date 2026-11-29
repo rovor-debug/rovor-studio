@@ -46,10 +46,10 @@ button,input{font:inherit}
 .hero__index{position:absolute;z-index:3;right:10vw;bottom:4vw;color:rgba(255,255,255,.68)}
 .hero__scroll{position:absolute;z-index:3;left:10vw;bottom:4vw;display:flex;align-items:center;gap:14px;color:rgba(255,255,255,.7);font-size:8px}
 .hero__scroll i{width:50px;height:1px;background:var(--accent);transform-origin:left;animation:scroll-line 1.8s ease-in-out infinite}
-.ticker{overflow:hidden;background:var(--accent);color:var(--ink);padding:17px 0}
+.ticker{overflow:hidden;background:#252623;color:#f2f0e9;padding:19px 0;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08)}
 .ticker__track{width:max-content;display:flex;align-items:center;gap:34px;animation:ticker 35s linear infinite}
-.ticker__track span{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
-.ticker__track i{font-style:normal;font-size:15px}
+.ticker__track span{display:inline-flex;align-items:center;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.ticker__track span+span:before{content:"";display:inline-block;width:22px;height:1px;margin-right:34px;background:var(--accent);opacity:.9}
 .section-wrap{padding-left:10vw;padding-right:10vw}
 .intro{padding-top:155px;padding-bottom:165px;position:relative;overflow:hidden}
 .section-kicker{display:flex;align-items:center;gap:22px;color:var(--muted)}
