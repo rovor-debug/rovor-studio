@@ -13,7 +13,6 @@ export default function ProjectCard({ project }) {
           className="project-card__image"
           sizes="(max-width: 760px) 100vw, 50vw"
         />
-        <span className="project-card__arrow">↗</span>
         <span className="project-card__view">View project</span>
       </Link>
       <div className="project-card__info">
