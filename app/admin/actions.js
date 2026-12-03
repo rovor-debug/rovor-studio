@@ -40,9 +40,7 @@ export async function requestPasswordReset(formData) {
 export async function updatePassword(formData) {
   const password = String(formData.get("password") || "");
   if (password.length < 10) redirect("/admin/reset-password?error=password");
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) redirect("/admin/login");
+  const { supabase } = await requireAdminUser();
   const { error } = await supabase.auth.updateUser({ password });
   if (error) redirect("/admin/reset-password?error=update");
   redirect("/admin");
