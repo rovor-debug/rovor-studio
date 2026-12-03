@@ -31,7 +31,7 @@ export default function ContactPage() {
           <div className="section-kicker"><span>01</span><span>Project enquiry</span></div>
           <div className="enquiry__intro">
             <h2 id="enquiry-title">Tell us about<br /><em>your project.</em></h2>
-            <p>Share a few details to help us understand your brief. The enquiry form is prepared, but email delivery will be enabled once the studio’s secure sending credentials are configured.</p>
+            <p>Share a few details to help us understand your brief. Send your project brief directly to the studio through our secure enquiry form. Supporting files can be attached.</p>
           </div>
           <ProjectEnquiryForm />
         </section>
