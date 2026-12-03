@@ -1,6 +1,6 @@
 import "../admin.css";
 import Link from "next/link";
-import { signIn } from "@/app/admin/actions";
+import { signIn, requestPasswordReset } from "@/app/admin/actions";
 
 export const metadata = { title: "Owner Login — ROVOR Admin", robots: { index: false, follow: false } };
 
@@ -9,6 +9,7 @@ const messages = {
   invalid: "The email or password is incorrect.",
   unauthorized: "This account is not on the ROVOR administrator list.",
   configuration: "The admin preview is waiting for its Supabase environment settings.",
+  callback: "The authentication link could not be verified. Request a new link.",
 };
 
 export default async function AdminLogin({ searchParams }) {
@@ -22,12 +23,17 @@ export default async function AdminLogin({ searchParams }) {
         <h1>Welcome<br /><em>back.</em></h1>
         <p className="admin-login__copy">A private workspace for managing ROVOR projects and visual material.</p>
         {message ? <p className="admin-alert" role="alert">{message}</p> : null}
+        {params?.sent ? <p className="admin-alert" role="status">If this email belongs to the owner account, a password recovery link has been sent.</p> : null}
         <form action={signIn} className="admin-form">
           <label htmlFor="email">Email address</label>
           <input id="email" name="email" type="email" autoComplete="username" required defaultValue="Asadiroya30@gmail.com" />
           <label htmlFor="password">Password</label>
           <input id="password" name="password" type="password" autoComplete="current-password" required />
           <button type="submit">Enter workspace <span>↗</span></button>
+        </form>
+        <form action={requestPasswordReset} className="admin-recovery-form">
+          <input type="hidden" name="email" value="Asadiroya30@gmail.com" />
+          <button type="submit">Forgot password? Send a recovery link</button>
         </form>
         <p className="admin-login__foot">Access is restricted to the approved studio owner account.</p>
       </section>
