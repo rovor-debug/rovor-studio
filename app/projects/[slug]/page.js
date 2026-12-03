@@ -5,21 +5,18 @@ import Footer from "@/components/Footer";
 import StudioExperience from "@/components/StudioExperience";
 import Reveal from "@/components/Reveal";
 import ConceptDiagram from "@/components/ConceptDiagram";
-import { projects } from "@/lib/projects";
+import { getProject, getProjects } from "@/lib/public-projects";
 import ProjectImage from "@/components/ProjectImage";
-
-export function generateStaticParams() {
-  return projects.map((project) => ({ slug: project.slug }));
-}
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const project = projects.find((item) => item.slug === slug);
+  const result = await getProject(slug, "en");
+  const project = result?.project;
   return {
     title: project ? project.title : "Selected Work",
     description: project?.description || "Selected architecture work by ROVOR Studio.",
     alternates: project ? { canonical: `/projects/${project.slug}`, languages: { en: `/projects/${project.slug}`, fa: `/fa/projects/${project.slug}` } } : undefined,
-    openGraph: project ? { title: `${project.title} — ROVOR`, description: project.description, images: [project.image] } : undefined,
+    openGraph: project ? { title: `${project.title} — ROVOR`, description: project.description, images: project.image ? [project.image] : [] } : undefined,
   };
 }
 
