@@ -5,7 +5,7 @@ export const metadata = { title: "Media Library — ROVOR Admin" };
 
 export default async function MediaLibrary() {
   const { supabase } = await requireAdmin();
-  const { data: media = [] } = await supabase.from("project_media").select("id,project_id,storage_path,role,alt_en,created_at").order("created_at", { ascending: false });
+  const { data: media = [] } = await supabase.from("project_media").select("id,project_id,storage_path,external_url,role,alt_en,created_at").order("created_at", { ascending: false });
   const projectIds = [...new Set(media.map((item) => item.project_id))];
   const { data: projects = [] } = projectIds.length ? await supabase.from("projects").select("id,slug").in("id", projectIds) : { data: [] };
   const projectMap = Object.fromEntries(projects.map((item) => [item.id, item]));
