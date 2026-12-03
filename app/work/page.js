@@ -12,7 +12,8 @@ export const metadata = {
   description: "Explore architectural concepts, spatial studies, and material research by ROVOR Architecture Studio.",
 };
 
-export default async function WorkPage() {\n  const projects = await getProjects("en");
+export default async function WorkPage() {
+  const projects = await getProjects("en");
   return (
     <StudioExperience>
       <Navbar />
