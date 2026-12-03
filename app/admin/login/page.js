@@ -1,3 +1,4 @@
+import "../admin.css";
 import Link from "next/link";
 import { signIn } from "@/app/admin/actions";
 
