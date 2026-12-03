@@ -24,7 +24,7 @@ function ProjectFields() {
         <Field name="slug" label="URL slug *" placeholder="house-on-the-slope" required />
         <Field name="project_number" label="Project number" placeholder="01" />
         <Field name="project_type" label="Project category" placeholder="Residential / Concept study" />
-        <Field name="year" label="Year" placeholder="2026" type="number" />
+        <Field name="year" label="Year / label" placeholder="2026 or Concept study" />
         <Field name="location" label="Location" placeholder="City, Country / Independent study" />
         <Field name="diagram_type" label="Diagram type" placeholder="slope / courtyard / material" />
         <Field name="display_order" label="Display order" type="number" defaultValue="0" />
