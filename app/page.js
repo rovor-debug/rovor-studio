@@ -14,7 +14,8 @@ const services = [
   ["04", "Visualization", "Visual narratives that make ideas tangible."],
 ];
 
-export default async function Home() {\n  const projects = await getProjects("en");
+export default async function Home() {
+  const projects = await getProjects("en");
   return (
     <StudioExperience>
       <Navbar />
