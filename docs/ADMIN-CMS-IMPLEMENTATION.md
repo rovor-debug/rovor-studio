@@ -2,7 +2,7 @@
 
 Working branch: `feature/rovor-admin-cms`
 
-## Implemented on the feature branch
+## Implemented
 
 - Supabase SSR cookie client and session refresh middleware for private admin routes.
 - Owner login using email/password, admin allow-list verification, sign-out, and password recovery callback.
@@ -10,19 +10,32 @@ Working branch: `feature/rovor-admin-cms`
 - Private media uploads, signed previews, media library, and media deletion.
 - Owner settings page and responsive admin styling.
 - Preview-only Vercel environment variables for the ROVOR Supabase project.
+- Database-backed public project data reader for English and Persian.
+- English and Persian home, work archive, and project detail routes now read published projects and translations from Supabase.
+- Legacy external image URLs are represented as media records; new uploads use the private Storage bucket and signed URLs.
+- Node.js 22 CI with committed npm lockfile and `npm ci` build verification.
+
+## Imported content
+
+- 3 existing conceptual studies imported with original slugs and display order.
+- 6 translations imported (English and Persian for every study).
+- 9 existing external image references imported as media records.
+- All 3 imported projects are marked published.
+- The current hardcoded `lib/projects.js` remains in the repository as a rollback/reference source, but public portfolio routes on this branch now read from Supabase.
 
 ## Safety and migration
 
 - Production website and `main` branch have not been changed.
-- Existing hardcoded `lib/projects.js` content remains the public website's source of truth.
-- Existing three conceptual studies have not yet been imported into the database.
-- The private Storage bucket is retained; previews use signed URLs.
-- Public website routes are not switched to database content until import parity is verified.
+- No service-role key is exposed in browser environment variables.
+- The Storage bucket remains private; new uploaded images are served through temporary signed URLs.
+- Public RLS policies expose only published projects, translations, and published media.
+- Admin CRUD policies require the allow-listed owner account.
 
-## Outstanding release checks
+## Remaining release checks
 
-- Add the Vercel preview URL to Supabase Auth's allowed redirect URLs if it is not already present.
-- Enable Supabase leaked-password protection.
-- Confirm the GitHub Actions build and Vercel preview build.
+- Add `https://rovor-studio-git-feature-rovor-admin-cms-rovor-e37ed544.vercel.app/**` to Supabase Auth > URL Configuration > Redirect URLs.
+- Enable Supabase Auth leaked-password protection.
+- Confirm the latest Vercel preview build and test the public English/Persian pages.
 - Test owner login, password recovery, create/edit/publish/archive, and image uploads in the preview.
-- Import the current three studies in both languages and compare all content before public-site migration.
+- Verify signed media URLs for both public published projects and the owner workspace.
+- Review the preview before merging the feature branch to `main`.
