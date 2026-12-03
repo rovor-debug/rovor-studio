@@ -22,11 +22,12 @@ export async function generateMetadata({ params }) {
 
 export default async function ProjectPage({ params }) {
   const { slug } = await params;
-  const index = projects.findIndex((item) => item.slug === slug);
-  const project = projects[index];
-  if (!project) notFound();
-
+  const result = await getProject(slug, "en");
+  if (!result) notFound();
+  const { project, index, projects } = result;
   const nextProject = projects[(index + 1) % projects.length];
+  const gallery = project.gallery.length ? project.gallery : [project.image, project.image];
+  const galleryImages = gallery.length === 1 ? [gallery[0], gallery[0]] : gallery;
 
   return (
     <StudioExperience>
@@ -86,14 +87,14 @@ export default async function ProjectPage({ params }) {
 
         <section className="project-detail__gallery">
           <Reveal className="project-detail__gallery-main">
-            <ProjectImage src={project.gallery[0]} alt={`${project.title} — architectural visual study`} className="project-detail__gallery-image" sizes="(max-width: 760px) 100vw, 82vw" />
+            <ProjectImage src={galleryImages[0]} alt={`${project.title} — architectural visual study`} className="project-detail__gallery-image" sizes="(max-width: 760px) 100vw, 82vw" />
           </Reveal>
           <div className="project-detail__gallery-caption">
             <span>04 / Visual studies</span>
             <p>Material, light, and the experience of space.</p>
           </div>
           <Reveal className="project-detail__gallery-secondary" delay={100}>
-            <ProjectImage src={project.gallery[1]} alt={`${project.title} — material and spatial atmosphere`} className="project-detail__gallery-image" sizes="(max-width: 760px) 100vw, 58vw" />
+            <ProjectImage src={galleryImages[1]} alt={`${project.title} — material and spatial atmosphere`} className="project-detail__gallery-image" sizes="(max-width: 760px) 100vw, 58vw" />
           </Reveal>
         </section>
 
