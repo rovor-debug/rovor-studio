@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 import StudioExperience from "@/components/StudioExperience";
 import Reveal from "@/components/Reveal";
 import ConceptDiagram from "@/components/ConceptDiagram";
-import { getProject, getProjects } from "@/lib/public-projects";
+import { getProject } from "@/lib/public-projects";
 import ProjectImage from "@/components/ProjectImage";
 
 export async function generateMetadata({ params }) {
