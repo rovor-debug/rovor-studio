@@ -3,6 +3,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import StudioExperience from "@/components/StudioExperience";
 import Reveal from "@/components/Reveal";
+import FounderProfile from "@/components/FounderProfile";
 
 export const metadata = {
   alternates: { canonical: "/studio" },
@@ -67,10 +68,11 @@ export default function StudioPage() {
           </div>
         </section>
 
+        <FounderProfile />
         <section className="studio-services">
           <div className="studio-services__image" />
           <div className="studio-services__content">
-            <div className="section-kicker section-kicker--light"><span>04</span><span>Areas of exploration</span></div>
+            <div className="section-kicker section-kicker--light"><span>05</span><span>Areas of exploration</span></div>
             <h2>One point of view.<br /><em>Different scales.</em></h2>
             <ul><li>Architecture & building design</li><li>Interior architecture</li><li>Spatial concepts & strategy</li><li>3D visualization & design communication</li></ul>
             <p>Each collaboration is shaped around the project’s needs, scope, and context.</p>
@@ -78,7 +80,7 @@ export default function StudioPage() {
         </section>
 
         <section className="studio-contact section-wrap">
-          <p className="eyebrow">05 / Begin a collaboration</p>
+          <p className="eyebrow">06 / Begin a collaboration</p>
           <h2>Have a space<br />in <em>mind?</em></h2>
           <Link className="text-link" href="/contact">Tell us about your project <span>↗</span></Link>
         </section>
