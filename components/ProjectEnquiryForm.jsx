@@ -11,7 +11,7 @@ const typeValues=["Residential architecture","Interior architecture","Commercial
 
 function makeMailto(values,file){
  const lines=["Hello ROVOR,","","I would like to discuss a project.","",`Name: ${values.name}`,`Email: ${values.email}`,`Organization: ${values.organization||"—"}`,`Project type: ${values.projectType}`,`Location: ${values.location}`,`Budget: ${values.budget||"—"}`,`Preferred language: ${values.language||"—"}`,`Timeline: ${values.timeline||"—"}`,"","Project brief:",values.brief,...(file?["",`Please find the attached file: ${file.name}`]:[])];
- return `mailto:Gp.rovor@gmail.com?subject=${encodeURIComponent("Project enquiry — ROVOR")}&body=${encodeURIComponent(lines.join("\\n"))}`;
+ return `mailto:Gp.rovor@gmail.com?subject=${encodeURIComponent("Project enquiry — ROVOR")}&body=${encodeURIComponent(lines.join("\n"))}`;
 }
 
 export default function ProjectEnquiryForm(){
