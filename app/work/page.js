@@ -4,7 +4,7 @@ import Footer from "@/components/Footer";
 import StudioExperience from "@/components/StudioExperience";
 import Reveal from "@/components/Reveal";
 import ProjectCard from "@/components/ProjectCard";
-import { projects } from "@/lib/projects";
+import { getProjects } from "@/lib/public-projects";
 
 export const metadata = {
   alternates: { canonical: "/work" },
@@ -12,7 +12,7 @@ export const metadata = {
   description: "Explore architectural concepts, spatial studies, and material research by ROVOR Architecture Studio.",
 };
 
-export default function WorkPage() {
+export default async function WorkPage() {\n  const projects = await getProjects("en");
   return (
     <StudioExperience>
       <Navbar />
