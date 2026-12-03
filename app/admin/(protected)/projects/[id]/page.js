@@ -16,6 +16,8 @@ export default async function EditProject({ params, searchParams }) {
   ]);
   if (!project) notFound();
   const signedMedia = await Promise.all(media.map(async (item) => {
+    if (item.external_url) return { ...item, signedUrl: item.external_url };
+    if (!item.storage_path) return { ...item, signedUrl: null };
     const { data } = await supabase.storage.from("rovor-project-media").createSignedUrl(item.storage_path, 3600);
     return { ...item, signedUrl: data?.signedUrl || null };
   }));
