@@ -2,7 +2,7 @@ name: ROVOR build check
 
 on:
   push:
-    branches: [main]
+    branches: [main, feature/rovor-admin-cms]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -17,6 +17,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: npm
       - name: Install dependencies
         run: npm install
       - name: Build Next.js site
