@@ -6,8 +6,8 @@ import ProjectImage from "@/components/ProjectImage";
 
 export const metadata = { title: "آثار منتخب", description: "مطالعات مفهومی معماری، ایده‌های فضایی و پژوهش ماده در استودیو روور.", alternates: { canonical: "/fa/work", languages: { en: "/work", fa: "/fa/work" } } };
 
-export default function PersianWork() {
-  const titles = ["خانه بر فراز شیب","حیاط آرام","مطالعه‌ی ماده"];
+export default async function PersianWork() {
+  const projects = await getProjects("fa");
   return <><Navbar /><main id="main-content" className="work-page fa-inner">
     <section className="work-page__intro section-wrap"><p className="eyebrow">ROVOR / آثار منتخب</p><h1>ایده‌هایی در مسیر<br /><em>شکل‌گیری.</em></h1><p>مجموعه‌ای از ایده‌های معماری و کاوش‌های بصری در زمینه‌ی فضا، نور و ماده.</p><span className="work-page__count">۰۳ / پروژه‌ها و مطالعات</span></section>
     <section className="work-page__grid section-wrap">{projects.map((p,i)=><article className="project-card" key={p.slug}><Link className="project-card__image-wrap" href={`/fa/projects/${p.slug}`}><ProjectImage src={p.image} alt={`${p.title} — مطالعه‌ی مفهومی معماری`} className="project-card__image" sizes="(max-width: 760px) 100vw, 50vw" /></Link><div className="project-card__info"><div><p className="project-card__number">۰{i+1} / مطالعه‌ی مفهومی</p><h3><Link href={`/fa/projects/${p.slug}`}>{p.title}</Link></h3></div><span className="project-card__year">{p.year || "مطالعه"}</span></div></article>)}</section>
