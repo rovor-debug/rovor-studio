@@ -20,17 +20,31 @@ export async function signIn(formData) {
   if (error) redirect("/admin/login?error=invalid");
 
   const { data: { user } } = await supabase.auth.getUser();
-  const { data: admin } = await supabase
-    .from("admin_users")
-    .select("user_id")
-    .eq("user_id", user?.id || "")
-    .maybeSingle();
-
+  const { data: admin } = await supabase.from("admin_users").select("user_id").eq("user_id", user?.id || "").maybeSingle();
   if (!user || !admin) {
     await supabase.auth.signOut();
     redirect("/admin/login?error=unauthorized");
   }
+  redirect("/admin");
+}
 
+export async function requestPasswordReset(formData) {
+  const email = String(formData.get("email") || "").trim().toLowerCase();
+  if (!email) redirect("/admin/login?error=missing");
+  const supabase = await createClient();
+  const redirectTo = `${process.env.NEXT_PUBLIC_SITE_URL || "https://rovorarchitecture.vercel.app"}/auth/callback?next=/admin/reset-password`;
+  await supabase.auth.resetPasswordForEmail(email, { redirectTo });
+  redirect("/admin/login?sent=1");
+}
+
+export async function updatePassword(formData) {
+  const password = String(formData.get("password") || "");
+  if (password.length < 10) redirect("/admin/reset-password?error=password");
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) redirect("/admin/login");
+  const { error } = await supabase.auth.updateUser({ password });
+  if (error) redirect("/admin/reset-password?error=update");
   redirect("/admin");
 }
 
@@ -44,13 +58,9 @@ export async function saveProject(formData) {
   const { supabase } = await requireAdminUser();
   const id = String(formData.get("id") || "").trim();
   const slug = String(formData.get("slug") || "").trim().toLowerCase();
-  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
-    redirect(id ? `/admin/projects/${id}?error=slug` : "/admin/projects/new?error=slug");
-  }
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) redirect(id ? `/admin/projects/${id}?error=slug` : "/admin/projects/new?error=slug");
 
-  const status = ["draft", "published", "archived"].includes(String(formData.get("status")))
-    ? String(formData.get("status"))
-    : "draft";
+  const status = ["draft", "published", "archived"].includes(String(formData.get("status"))) ? String(formData.get("status")) : "draft";
   const yearValue = String(formData.get("year") || "").trim();
   const projectPayload = {
     slug,
@@ -90,11 +100,8 @@ export async function saveProject(formData) {
         redirect(`/admin/projects/${projectId}?error=moves`);
       }
     }
-
     const translation = {
-      project_id: projectId,
-      locale,
-      title,
+      project_id: projectId, locale, title,
       type_label: String(formData.get(prefix + "type_label") || "").trim() || null,
       description: String(formData.get(prefix + "description") || "").trim() || null,
       concept: String(formData.get(prefix + "concept") || "").trim() || null,
@@ -121,31 +128,19 @@ export async function uploadProjectMedia(formData) {
   const { supabase } = await requireAdminUser();
   const projectId = String(formData.get("project_id") || "");
   const file = formData.get("file");
-  const role = ["cover", "gallery", "diagram", "attachment"].includes(String(formData.get("role")))
-    ? String(formData.get("role"))
-    : "gallery";
-
+  const role = ["cover", "gallery", "diagram", "attachment"].includes(String(formData.get("role"))) ? String(formData.get("role")) : "gallery";
   if (!projectId || !(file instanceof File) || file.size === 0) redirect(`/admin/projects/${projectId}?error=file`);
   const allowed = ["image/jpeg", "image/png", "image/webp", "image/avif"];
   if (!allowed.includes(file.type) || file.size > 25 * 1024 * 1024) redirect(`/admin/projects/${projectId}?error=filetype`);
 
   const { data: project } = await supabase.from("projects").select("id,slug,status").eq("id", projectId).maybeSingle();
   if (!project) redirect("/admin/projects?error=project");
-
   const ext = file.name.split(".").pop()?.toLowerCase().replace(/[^a-z0-9]/g, "") || "img";
   const path = `${project.id}/${crypto.randomUUID()}.${ext}`;
-  const { error: uploadError } = await supabase.storage.from("rovor-project-media").upload(path, file, {
-    contentType: file.type,
-    cacheControl: "3600",
-    upsert: false,
-  });
+  const { error: uploadError } = await supabase.storage.from("rovor-project-media").upload(path, file, { contentType: file.type, cacheControl: "3600", upsert: false });
   if (uploadError) redirect(`/admin/projects/${projectId}?error=upload`);
-
   const { error: insertError } = await supabase.from("project_media").insert({
-    project_id: projectId,
-    storage_path: path,
-    role,
-    sort_order: 0,
+    project_id: projectId, storage_path: path, role, sort_order: 0,
     is_published: project.status === "published",
     alt_en: String(formData.get("alt_en") || "").trim() || null,
     alt_fa: String(formData.get("alt_fa") || "").trim() || null,
@@ -154,7 +149,6 @@ export async function uploadProjectMedia(formData) {
     await supabase.storage.from("rovor-project-media").remove([path]);
     redirect(`/admin/projects/${projectId}?error=media`);
   }
-
   revalidatePath(`/admin/projects/${projectId}`);
   revalidatePath("/admin/media");
   redirect(`/admin/projects/${projectId}?uploaded=1`);
@@ -166,12 +160,10 @@ export async function deleteProjectMedia(formData) {
   const projectId = String(formData.get("project_id") || "");
   const { data: media } = await supabase.from("project_media").select("id,storage_path").eq("id", mediaId).eq("project_id", projectId).maybeSingle();
   if (!media) redirect(`/admin/projects/${projectId}?error=media`);
-
   const { error: storageError } = await supabase.storage.from("rovor-project-media").remove([media.storage_path]);
   if (storageError) redirect(`/admin/projects/${projectId}?error=delete`);
   const { error: rowError } = await supabase.from("project_media").delete().eq("id", mediaId);
   if (rowError) redirect(`/admin/projects/${projectId}?error=delete`);
-
   revalidatePath(`/admin/projects/${projectId}`);
   revalidatePath("/admin/media");
   redirect(`/admin/projects/${projectId}?deleted=1`);
