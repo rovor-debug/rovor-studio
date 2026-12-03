@@ -62,6 +62,9 @@ export async function saveProject(formData) {
 
   const status = ["draft", "published", "archived"].includes(String(formData.get("status"))) ? String(formData.get("status")) : "draft";
   const yearValue = String(formData.get("year") || "").trim();
+  const { data: existingProject } = id
+    ? await supabase.from("projects").select("published_at").eq("id", id).maybeSingle()
+    : { data: null };
   const projectPayload = {
     slug,
     project_number: String(formData.get("project_number") || "").trim() || null,
@@ -74,6 +77,7 @@ export async function saveProject(formData) {
     display_order: Number.parseInt(String(formData.get("display_order") || "0"), 10) || 0,
     diagram_type: String(formData.get("diagram_type") || "").trim() || null,
     updated_at: new Date().toISOString(),
+    published_at: status === "published" ? (existingProject?.published_at || new Date().toISOString()) : null,
   };
 
   let projectId = id;
