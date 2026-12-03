@@ -42,5 +42,6 @@ jobs:
         run: |
           npm audit --omit=dev --json > npm-audit.json || true
           node -e "const a=require('./npm-audit.json'); console.log(JSON.stringify(a.metadata?.vulnerabilities || {}, null, 2)); for (const [name, v] of Object.entries(a.vulnerabilities || {})) console.log(JSON.stringify({name,severity:v.severity,range:v.range,via:v.via,fixAvailable:v.fixAvailable}, null, 2));"
+          npm audit --omit=dev --audit-level=high
       - name: Build Next.js site
         run: npm run build
