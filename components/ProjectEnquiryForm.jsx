@@ -10,16 +10,8 @@ const messages={
 const typeValues=["Residential architecture","Interior architecture","Commercial / hospitality","Spatial strategy","3D visualization","Other"];
 
 function makeMailto(values,file){
- const lines=[
-  "Hello ROVOR,","","I would like to discuss a project.","",
-  `Name: ${values.name}`,`Email: ${values.email}`,
-  `Organization: ${values.organization||"—"}`,`Project type: ${values.projectType}`,
-  `Location: ${values.location}`,`Budget: ${values.budget||"—"}`,
-  `Preferred language: ${values.language||"—"}`,`Timeline: ${values.timeline||"—"}`,
-  "","Project brief:",values.brief,
-  ...(file?["",`Please find the attached file: ${file.name}`]:[])
- ];
- return `mailto:Gp.rovor@gmail.com?subject=${encodeURIComponent("Project enquiry — ROVOR")}&body=${encodeURIComponent(lines.join("\n"))}`;
+ const lines=["Hello ROVOR,","","I would like to discuss a project.","",`Name: ${values.name}`,`Email: ${values.email}`,`Organization: ${values.organization||"—"}`,`Project type: ${values.projectType}`,`Location: ${values.location}`,`Budget: ${values.budget||"—"}`,`Preferred language: ${values.language||"—"}`,`Timeline: ${values.timeline||"—"}`,"","Project brief:",values.brief,...(file?["",`Please find the attached file: ${file.name}`]:[])];
+ return `mailto:Gp.rovor@gmail.com?subject=${encodeURIComponent("Project enquiry — ROVOR")}&body=${encodeURIComponent(lines.join("\\n"))}`;
 }
 
 export default function ProjectEnquiryForm(){
@@ -28,16 +20,13 @@ export default function ProjectEnquiryForm(){
  const [file,setFile]=useState(null),[status,setStatus]=useState("idle"),[message,setMessage]=useState(""),[fallbackHref,setFallbackHref]=useState("");
  function update(event){const {name,value}=event.target;setValues(current=>({...current,[name]:value}));}
  async function submit(event){
-  event.preventDefault();setStatus("sending");setMessage("");setFallbackHref("");
+  event.preventDefault();const formElement=event.currentTarget;setStatus("sending");setMessage("");setFallbackHref("");
   const data=new FormData();Object.entries(values).forEach(([key,value])=>data.append(key,value));if(file)data.append("attachment",file);
   try{
-   const response=await fetch("/api/enquiry",{method:"POST",body:data});
-   const result=await response.json();
-   if(response.status===503){
-    const href=makeMailto(values,file);setFallbackHref(href);setStatus("fallback");setMessage(t.fallback);window.location.href=href;return;
-   }
+   const response=await fetch("/api/enquiry",{method:"POST",body:data});const result=await response.json();
+   if(response.status===503){const href=makeMailto(values,file);setFallbackHref(href);setStatus("fallback");setMessage(t.fallback);window.location.href=href;return;}
    if(!response.ok)throw new Error(result.message||t.error);
-   setStatus("success");setMessage(t.success);setValues({...initial,language:isFa?"فارسی":"English"});setFile(null);event.currentTarget.reset();
+   setStatus("success");setMessage(t.success);setValues({...initial,language:isFa?"فارسی":"English"});setFile(null);formElement.reset();
   }catch(error){setStatus("error");setMessage(error?.message||t.error);}
  }
  return <form className="enquiry-form" onSubmit={submit} lang={isFa?"fa":"en"} dir={isFa?"rtl":"ltr"}>
