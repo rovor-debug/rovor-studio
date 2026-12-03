@@ -37,5 +37,9 @@ jobs:
           fi
       - name: Install dependencies from lockfile
         run: npm ci
+      - name: Report production dependency audit
+        run: |
+          npm audit --omit=dev --json > npm-audit.json || true
+          node -e "const a=require('./npm-audit.json'); console.log(JSON.stringify(a.metadata?.vulnerabilities || {}, null, 2)); for (const [name, v] of Object.entries(a.vulnerabilities || {})) console.log(name + ': ' + v.severity + ' / fix available: ' + Boolean(v.fixAvailable));"
       - name: Build Next.js site
         run: npm run build
