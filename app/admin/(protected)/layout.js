@@ -16,6 +16,7 @@ export default async function ProtectedAdminLayout({ children }) {
           <Link href="/admin">Overview <span>↗</span></Link>
           <Link href="/admin/projects">Projects <span>↗</span></Link>
           <Link href="/admin/media">Media library <span>↗</span></Link>
+          <Link href="/admin/settings">Settings <span>↗</span></Link>
           <Link href="/" target="_blank">View website <span>↗</span></Link>
         </nav>
         <div className="admin-sidebar__bottom">
