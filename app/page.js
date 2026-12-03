@@ -3,7 +3,7 @@ import ProjectCard from "@/components/ProjectCard";
 import Footer from "@/components/Footer";
 import StudioExperience from "@/components/StudioExperience";
 import Reveal from "@/components/Reveal";
-import { projects } from "@/lib/projects";
+import { getProjects } from "@/lib/public-projects";
 import FilmSection from "@/components/FilmSection";
 import SpatialObject from "@/components/SpatialObject";
 
@@ -14,7 +14,7 @@ const services = [
   ["04", "Visualization", "Visual narratives that make ideas tangible."],
 ];
 
-export default function Home() {
+export default async function Home() {\n  const projects = await getProjects("en");
   return (
     <StudioExperience>
       <Navbar />
