@@ -9,7 +9,8 @@ const messages = {
   invalid: "The email or password is incorrect.",
   unauthorized: "This account is not on the ROVOR administrator list.",
   configuration: "The admin preview is waiting for its Supabase environment settings.",
-  callback: "The authentication link could not be verified. Request a new link.",\n  recovery: "The recovery email could not be sent. Check the Supabase redirect URL configuration and try again.",
+  callback: "The authentication link could not be verified. Request a new link.",
+  recovery: "The recovery email could not be sent. Check the Supabase redirect URL configuration and try again.",
 };
 
 export default async function AdminLogin({ searchParams }) {
