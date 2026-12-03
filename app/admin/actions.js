@@ -33,7 +33,8 @@ export async function requestPasswordReset(formData) {
   if (!email) redirect("/admin/login?error=missing");
   const supabase = await createClient();
   const redirectTo = `${process.env.NEXT_PUBLIC_SITE_URL || "https://rovorarchitecture.vercel.app"}/auth/callback?next=/admin/reset-password`;
-  await supabase.auth.resetPasswordForEmail(email, { redirectTo });
+  const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo });
+  if (error) redirect("/admin/login?error=recovery");
   redirect("/admin/login?sent=1");
 }
 
