@@ -1,0 +1,23 @@
+.founder-profile{padding-top:120px;padding-bottom:140px;background:#eeeee9}
+.founder-profile__grid{display:grid;grid-template-columns:minmax(260px,.78fr) 1.22fr;gap:9vw;align-items:center;margin:70px 0 0 11%}
+.founder-profile__portrait{position:relative;min-height:540px;aspect-ratio:4/5;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;background:linear-gradient(145deg,#d9d8d1,#c8c7c0);border:1px solid rgba(17,17,17,.14);color:rgba(17,17,17,.48)}
+.founder-profile__portrait:before,.founder-profile__portrait:after{content:"";position:absolute;background:rgba(17,17,17,.14)}
+.founder-profile__portrait:before{width:1px;height:100%;left:50%;top:0}
+.founder-profile__portrait:after{height:1px;width:100%;top:50%;left:0}
+.founder-profile__portrait-mark{font:italic 180px/.8 var(--serif);color:rgba(17,17,17,.16)}
+.founder-profile__portrait-label{position:absolute;bottom:22px;left:22px;font:8px var(--mono);letter-spacing:.13em}
+.founder-profile__copy .eyebrow{color:var(--accent);margin:0 0 28px}
+.founder-profile__copy h2{max-width:680px;margin:0;font-size:clamp(42px,5.3vw,76px);line-height:1.04;font-weight:500;letter-spacing:-.075em}
+.founder-profile__copy h2 em{font:italic 500 .96em var(--serif)}
+.founder-profile__copy>p:not(.eyebrow){max-width:470px;margin:30px 0;color:#62655c;font-size:13px;line-height:1.9}
+.founder-profile__copy ul{list-style:none;padding:22px 0 0;margin:0;border-top:1px solid var(--line);max-width:520px}
+.founder-profile__copy li{padding:12px 0;border-bottom:1px solid var(--line);font-size:12px;line-height:1.8}
+.founder-profile--fa .founder-profile__grid{margin-left:0;margin-right:11%;direction:rtl}
+.founder-profile--fa .founder-profile__copy{text-align:right}
+.founder-profile--fa .founder-profile__portrait-label{left:auto;right:22px;letter-spacing:0;font-family:Tahoma,Arial,sans-serif}
+.founder-profile--fa .founder-profile__copy h2{font-family:"Noto Sans Arabic",Tahoma,Arial,sans-serif;letter-spacing:-.045em;line-height:1.45}
+.founder-profile--fa .founder-profile__copy h2 em{font-family:Georgia,serif}
+.founder-profile--fa .founder-profile__copy>p:not(.eyebrow),.founder-profile--fa .founder-profile__copy li{font-family:"Noto Sans Arabic",Tahoma,Arial,sans-serif;line-height:2}
+@media(max-width:900px){.founder-profile__grid{margin-left:5%;gap:6vw}.founder-profile__portrait{min-height:440px}.founder-profile--fa .founder-profile__grid{margin-right:5%}}
+@media(max-width:680px){.founder-profile{padding-top:85px;padding-bottom:95px}.founder-profile__grid{display:flex;flex-direction:column;align-items:stretch;margin:45px 0 0;gap:38px}.founder-profile__portrait{min-height:420px;max-height:520px;width:100%;aspect-ratio:4/5}.founder-profile__copy h2{font-size:clamp(38px,10vw,54px)}.founder-profile--fa .founder-profile__grid{margin-right:0}.founder-profile__copy>p:not(.eyebrow){font-size:12px}}
+@media(prefers-reduced-motion:reduce){.founder-profile *{transition:none!important}}

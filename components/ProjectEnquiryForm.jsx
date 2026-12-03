@@ -18,7 +18,7 @@ export default function ProjectEnquiryForm(){
   event.preventDefault();const formElement=event.currentTarget;setStatus("sending");setMessage("");
   const data=new FormData();Object.entries(values).forEach(([key,value])=>data.append(key,value));if(file)data.append("attachment",file);
   try{const response=await fetch("/api/enquiry",{method:"POST",body:data});const result=await response.json();if(!response.ok)throw new Error(result.message||t.error);setStatus("success");setMessage(t.success);setValues({...initial,language:isFa?"فارسی":"English"});setFile(null);formElement.reset();}
-  catch{setStatus("error");setMessage(t.error);}
+  catch(error){setStatus("error");setMessage(error?.message || t.error);}
  }
  return <form className="enquiry-form" onSubmit={submit} lang={isFa?"fa":"en"} dir={isFa?"rtl":"ltr"}>
   <div className="enquiry-form__grid">
