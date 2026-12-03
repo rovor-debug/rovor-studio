@@ -24,6 +24,7 @@ jobs:
         if: github.event_name != 'pull_request'
         run: |
           npm install --package-lock-only
+          npm audit fix
           if [ ! -f package-lock.json ]; then
             echo "package-lock.json was not generated"
             exit 1
