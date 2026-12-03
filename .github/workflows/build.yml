@@ -16,13 +16,12 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref_name }}
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Generate and commit npm lockfile when missing
+        if: github.event_name != 'pull_request'
         run: |
           npm install --package-lock-only
           if [ ! -f package-lock.json ]; then
