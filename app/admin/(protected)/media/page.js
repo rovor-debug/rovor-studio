@@ -10,6 +10,8 @@ export default async function MediaLibrary() {
   const { data: projects = [] } = projectIds.length ? await supabase.from("projects").select("id,slug").in("id", projectIds) : { data: [] };
   const projectMap = Object.fromEntries(projects.map((item) => [item.id, item]));
   const cards = await Promise.all(media.map(async (item) => {
+    if (item.external_url) return { ...item, signedUrl: item.external_url, project: projectMap[item.project_id] };
+    if (!item.storage_path) return { ...item, signedUrl: null, project: projectMap[item.project_id] };
     const { data } = await supabase.storage.from("rovor-project-media").createSignedUrl(item.storage_path, 3600);
     return { ...item, signedUrl: data?.signedUrl || null, project: projectMap[item.project_id] };
   }));
