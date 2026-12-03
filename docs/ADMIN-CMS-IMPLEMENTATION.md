@@ -34,8 +34,8 @@ Working branch: `feature/rovor-admin-cms`
 ## Remaining release checks
 
 - Add `https://rovor-studio-git-feature-rovor-admin-cms-rovor-e37ed544.vercel.app/**` to Supabase Auth > URL Configuration > Redirect URLs.
-- Enable Supabase Auth leaked-password protection.
-- Confirm the latest Vercel preview build and test the public English/Persian pages.
+- Enable Supabase Auth leaked-password protection (currently reported disabled by the Supabase security check).
+- Publish a fresh Vercel Preview deployment and test the public English/Persian pages. Vercel's deployment API currently reports its free daily deployment quota has been exceeded; retry after the 24-hour reset or resolve the team's plan limit.
 - Test owner login, password recovery, create/edit/publish/archive, and image uploads in the preview.
 - Verify signed media URLs for both public published projects and the owner workspace.
 - Review the preview before merging the feature branch to `main`.
