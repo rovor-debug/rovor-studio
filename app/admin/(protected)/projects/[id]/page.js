@@ -44,7 +44,7 @@ export default async function EditProject({ params, searchParams }) {
           <Field name="slug" label="URL slug *" defaultValue={project.slug} required />
           <Field name="project_number" label="Project number" defaultValue={project.project_number || ""} />
           <Field name="project_type" label="Project category" defaultValue={project.project_type || ""} />
-          <Field name="year" label="Year" type="number" defaultValue={project.year || ""} />
+          <Field name="year" label="Year / label" defaultValue={project.year_label || project.year || ""} />
           <Field name="location" label="Location" defaultValue={project.location || ""} />
           <Field name="diagram_type" label="Diagram type" defaultValue={project.diagram_type || ""} />
           <Field name="display_order" label="Display order" type="number" defaultValue={String(project.display_order ?? 0)} />
