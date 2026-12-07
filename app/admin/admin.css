@@ -26,3 +26,16 @@
 .admin-media-open{display:inline-block;margin-top:12px;font:8px "DM Mono",monospace;color:#8c7046;text-transform:uppercase;letter-spacing:.08em}
 .admin-media-card__placeholder{height:190px;display:grid;place-items:center;background:#e2e0d8;color:#8b8b81;font:9px "DM Mono",monospace;text-transform:uppercase}
 @media(max-width:640px){.admin-media-card__placeholder{height:125px}}
+
+
+/* Media library uploader and video previews */
+.admin-media-upload{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 22px;max-width:900px}
+.admin-media-upload .admin-field__hint{font-size:9px;line-height:1.6;color:var(--admin-muted);margin:0}
+.admin-media-upload__actions{grid-column:1/-1;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.admin-media-upload__actions p{font-size:10px;color:var(--admin-muted);margin:0;line-height:1.6}
+.admin-media-upload button:disabled{opacity:.55;cursor:wait}
+.admin-media-card video{display:block;width:100%;height:190px;object-fit:cover;background:#171916}
+.admin-media-card__actions{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.admin-media-card__actions form{margin:0}
+.admin-media-count{font:9px "DM Mono",monospace;color:var(--admin-muted);letter-spacing:.1em}
+@media(max-width:640px){.admin-media-upload{grid-template-columns:1fr}.admin-media-upload__actions{grid-column:auto}.admin-media-card video{height:125px}}
