@@ -18,6 +18,7 @@ export default function ProjectEnquiryForm(){
  function update(e){const {name,value}=e.target;setValues(v=>({...v,[name]:value}));}
  async function submit(e){
   e.preventDefault(); if(state==="sending")return;
+  if(e.currentTarget.elements.website_url?.value.trim()){setState("success");setMessage(t.success);return;}
   if(!values.name.trim()||!values.email.trim()||!values.projectType||!values.location.trim()||values.brief.trim().length<20){setState("error");setMessage(t.required);return;}
   if(file&&(file.size>5*1024*1024||!["application/pdf","image/jpeg","image/png","image/webp"].includes(file.type))){setState("error");setMessage(t.fileError);return;}
   setState("sending");setMessage("");
