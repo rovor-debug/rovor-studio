@@ -7,6 +7,7 @@ import Reveal from "@/components/Reveal";
 import ConceptDiagram from "@/components/ConceptDiagram";
 import { getProject } from "@/lib/public-projects";
 import ProjectImage from "@/components/ProjectImage";
+import ProjectMediaItem from "@/components/ProjectMediaItem";
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
@@ -26,8 +27,7 @@ export default async function ProjectPage({ params }) {
   if (!result) notFound();
   const { project, index, projects } = result;
   const nextProject = projects[(index + 1) % projects.length];
-  const gallery = project.gallery.length ? project.gallery : [project.image, project.image];
-  const galleryImages = gallery.length === 1 ? [gallery[0], gallery[0]] : gallery;
+  const galleryMedia = project.galleryMedia?.length ? project.galleryMedia : (project.image ? [{ id: "cover-fallback", url: project.image, mediaType: "image" }] : []);
 
   return (
     <StudioExperience>
@@ -85,18 +85,20 @@ export default async function ProjectPage({ params }) {
           </div>
         </section>
 
-        <section className="project-detail__gallery">
+        {galleryMedia.length ? <section className="project-detail__gallery">
           <Reveal className="project-detail__gallery-main">
-            <ProjectImage src={galleryImages[0]} alt={`${project.title} — architectural visual study`} className="project-detail__gallery-image" sizes="(max-width: 760px) 100vw, 82vw" />
+            <ProjectMediaItem item={galleryMedia[0]} alt={`${project.title} — architectural visual study`} className="project-detail__gallery-image" sizes="(max-width: 760px) 100vw, 82vw" />
           </Reveal>
           <div className="project-detail__gallery-caption">
             <span>04 / Visual studies</span>
             <p>Material, light, and the experience of space.</p>
           </div>
-          <Reveal className="project-detail__gallery-secondary" delay={100}>
-            <ProjectImage src={galleryImages[1]} alt={`${project.title} — material and spatial atmosphere`} className="project-detail__gallery-image" sizes="(max-width: 760px) 100vw, 58vw" />
-          </Reveal>
-        </section>
+          {galleryMedia.slice(1).map((item, index) => (
+            <Reveal key={item.id} className="project-detail__gallery-secondary" delay={100 + index * 80}>
+              <ProjectMediaItem item={item} alt={`${project.title} — material and spatial atmosphere`} className="project-detail__gallery-image" sizes="(max-width: 760px) 100vw, 58vw" />
+            </Reveal>
+          ))}
+        </section> : null}
 
         <section className="project-detail__closing section-wrap">
           <p className="eyebrow">Continue exploring</p>
