@@ -1,9 +1,14 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireAdmin } from "@/lib/admin";
-import { saveProject, uploadProjectMedia, deleteProjectMedia } from "@/app/admin/actions";
+import { saveProject, deleteProjectMedia } from "@/app/admin/actions";
+import MediaUploadForm from "@/components/admin/MediaUploadForm";
 
 export const metadata = { title: "Edit Project — ROVOR Admin" };
+
+function isVideo(item) {
+  return /\.(mp4|webm|mov|m4v)(?:$|[?#])/i.test(item.storage_path || item.external_url || "");
+}
 
 export default async function EditProject({ params, searchParams }) {
   const { id } = await params;
@@ -28,11 +33,8 @@ export default async function EditProject({ params, searchParams }) {
     save: "The project could not be saved. Check that the slug is unique and try again.",
     translation: "Both English and Persian titles are required.",
     moves: "Design moves must be valid JSON arrays.",
-    file: "Choose an image file to upload.",
-    filetype: "Images must be JPG, PNG, WebP, or AVIF and no larger than 25 MB.",
-    upload: "The file upload failed. Please try again.",
     media: "The media record could not be saved.",
-    delete: "The image could not be deleted. Its record has been kept.",
+    delete: "The media file could not be deleted. Its record has been kept.",
   };
   return (
     <main className="admin-content admin-editor">
@@ -57,16 +59,27 @@ export default async function EditProject({ params, searchParams }) {
         <TranslationFields locale="fa" title="03 / محتوای فارسی" dir="rtl" data={fa} />
         <div className="admin-editor__actions"><button className="admin-submit" type="submit">Save changes ↗</button><Link href="/admin/projects">Cancel</Link></div>
       </form>
-      <section className="admin-editor__section"><h2>04 / Project media</h2>
-        <form action={uploadProjectMedia} className="admin-field-grid" encType="multipart/form-data">
-          <input type="hidden" name="project_id" value={project.id} />
-          <div className="admin-field"><label htmlFor="media_file">Image file (max 25 MB)</label><input id="media_file" name="file" type="file" accept="image/jpeg,image/png,image/webp,image/avif" required /></div>
-          <div className="admin-field"><label htmlFor="media_role">Media role</label><select id="media_role" name="role" defaultValue="gallery"><option value="cover">Cover</option><option value="gallery">Gallery</option><option value="diagram">Diagram</option><option value="attachment">Attachment</option></select></div>
-          <Field name="alt_en" label="English alt text" />
-          <Field name="alt_fa" label="متن جایگزین فارسی" />
-          <div className="admin-field admin-field--full"><button className="admin-submit" type="submit">Upload image ↗</button></div>
-        </form>
-        {signedMedia.length ? <div className="admin-media-grid" style={{marginTop:24}}>{signedMedia.map((item)=><article className="admin-media-card" key={item.id}>{item.signedUrl ? <img src={item.signedUrl} alt={item.alt_en || project.slug} /> : <div className="admin-media-card__placeholder">Preview unavailable</div>}<div className="admin-media-card__body"><strong>{item.role}</strong><p className="admin-media-card__meta">{item.external_url ? "External image" : item.storage_path?.split("/").pop()}</p><form action={deleteProjectMedia}><input type="hidden" name="media_id" value={item.id}/><input type="hidden" name="project_id" value={project.id}/><button className="admin-danger-link" type="submit">Delete image</button></form></div></article>)}</div> : <div className="admin-empty" style={{marginTop:20}}><p>No images have been uploaded for this project.</p></div>}
+      <section className="admin-editor__section">
+        <h2>04 / Project media</h2>
+        <MediaUploadForm defaultProjectId={project.id} />
+        {signedMedia.length ? (
+          <div className="admin-media-grid" style={{ marginTop: 24 }}>
+            {signedMedia.map((item) => {
+              const video = isVideo(item);
+              return <article className="admin-media-card" key={item.id}>
+                {item.signedUrl ? (video
+                  ? <video src={item.signedUrl} controls playsInline preload="metadata" />
+                  : <img src={item.signedUrl} alt={item.alt_en || project.slug} />)
+                  : <div className="admin-media-card__placeholder">Preview unavailable</div>}
+                <div className="admin-media-card__body">
+                  <strong>{item.role}</strong>
+                  <p className="admin-media-card__meta">{video ? "VIDEO" : "IMAGE"} · {item.external_url ? "External media" : item.storage_path?.split("/").pop()}</p>
+                  <form action={deleteProjectMedia}><input type="hidden" name="media_id" value={item.id}/><input type="hidden" name="project_id" value={project.id}/><button className="admin-danger-link" type="submit">Delete media</button></form>
+                </div>
+              </article>;
+            })}
+          </div>
+        ) : <div className="admin-empty" style={{ marginTop: 20 }}><p>No media has been uploaded for this project.</p></div>}
       </section>
     </main>
   );
