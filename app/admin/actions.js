@@ -172,3 +172,15 @@ export async function deleteProjectMedia(formData) {
   revalidatePath("/admin/media");
   redirect(`/admin/projects/${projectId}?deleted=1`);
 }
+
+
+export async function updateEnquiryStatus(formData) {
+  const { supabase } = await requireAdminUser();
+  const id = String(formData.get("enquiry_id") || "");
+  const status = String(formData.get("status") || "");
+  if (!id || !["new", "reviewing", "replied", "archived"].includes(status)) redirect("/admin/enquiries?error=status");
+  const { error } = await supabase.from("project_enquiries").update({ status }).eq("id", id);
+  if (error) redirect("/admin/enquiries?error=status");
+  revalidatePath("/admin/enquiries");
+  redirect("/admin/enquiries?saved=1");
+}
